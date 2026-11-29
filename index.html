@@ -1,0 +1,377 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Advent Calendar</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Nunito:wght@400;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --pine: #123a2c;
+    --pine-2: #1c5740;
+    --holly: #2f8a62;
+    --pink: #f08cb0;
+    --blush: #ffd6e5;
+    --berry: #d93f7f;
+    --paper: #fff6f8;
+    --ink: #4a2a38;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; }
+  body {
+    background:
+      radial-gradient(ellipse 80% 40% at 50% 0%, rgba(240,140,176,.22), transparent 70%),
+      linear-gradient(var(--pine-2), var(--pine));
+    background-attachment: fixed;
+    color: #fff;
+    font-family: "Nunito", system-ui, sans-serif;
+    min-height: 100vh;
+    padding: 2rem 1rem 3rem;
+  }
+
+  /* ---------- snow ---------- */
+  .snow { position: fixed; inset: 0; pointer-events: none; overflow: hidden; z-index: 0; }
+  .flake {
+    position: absolute; top: -8vh; color: #fff; opacity: .8;
+    animation: fall linear infinite;
+  }
+  @keyframes fall {
+    to { transform: translate3d(var(--drift), 112vh, 0) rotate(360deg); }
+  }
+
+  header, main, .toast { position: relative; z-index: 1; }
+  header { text-align: center; margin-bottom: 2rem; }
+  h1 {
+    font-family: "Fraunces", Georgia, serif;
+    font-weight: 700;
+    font-size: clamp(2.1rem, 7vw, 3.4rem);
+    color: var(--blush);
+    margin: 0 0 .4rem;
+  }
+  header p { margin: 0; color: #cfe9dc; }
+
+  /* ---------- doors (gift boxes) ---------- */
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: clamp(.6rem, 2vw, 1.1rem);
+    max-width: 720px;
+    margin: 0 auto;
+  }
+  @media (min-width: 640px) { .grid { grid-template-columns: repeat(6, 1fr); } }
+
+  .door {
+    --base: var(--pink); --ribbon: var(--holly);
+    aspect-ratio: 1;
+    border: 0;
+    border-radius: 8px;
+    cursor: pointer;
+    position: relative;
+    background-color: var(--base);
+    background-image:
+      linear-gradient(var(--ribbon), var(--ribbon)),
+      linear-gradient(var(--ribbon), var(--ribbon));
+    background-size: 18% 100%, 100% 18%;
+    background-position: center, center;
+    background-repeat: no-repeat;
+    box-shadow: 0 5px 12px rgba(0,0,0,.35);
+    transition: transform .2s;
+  }
+  .door:nth-child(even) { --base: var(--holly); --ribbon: var(--pink); }
+  .door .num {
+    position: absolute; inset: 0; margin: auto;
+    width: 52%; height: 52%;
+    display: grid; place-items: center;
+    background: var(--paper); color: var(--berry);
+    border-radius: 50%;
+    font-family: "Fraunces", Georgia, serif; font-weight: 700;
+    font-size: clamp(1rem, 4.4vw, 1.6rem);
+    box-shadow: 0 2px 5px rgba(0,0,0,.3);
+  }
+  .door:nth-child(even) .num { color: var(--pine-2); }
+  .door:hover:not(.locked) { transform: translateY(-3px) rotate(-1.5deg); }
+  .door:focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
+
+  .door.locked { filter: saturate(.4) brightness(.7); cursor: not-allowed; }
+  .door.today { box-shadow: 0 0 0 3px #fff, 0 0 22px 4px rgba(255,214,229,.7); }
+  .door.opened { opacity: .72; }
+  .door.opened::after {
+    content: "\2665"; position: absolute; top: 4px; right: 7px;
+    color: #fff; font-size: .9rem;
+  }
+  .door.shake { animation: shake .4s; }
+  @keyframes shake { 25% { transform: translateX(-5px); } 75% { transform: translateX(5px); } }
+
+  .toast { text-align: center; color: var(--blush); margin-top: 1.5rem; min-height: 1.5em; }
+
+  /* ---------- the letter ---------- */
+  dialog {
+    border: 0; padding: 0; background: transparent;
+    width: calc(100% - 1.5rem); max-width: 520px; max-height: none; overflow: visible;
+    color: var(--ink);
+  }
+  dialog::backdrop { background: rgba(8,28,20,.8); }
+  dialog[open] { animation: rise .5s cubic-bezier(.2,.8,.3,1); }
+  @keyframes rise {
+    from { transform: translateY(50px) rotate(-3deg) scale(.92); opacity: 0; }
+  }
+
+  .paper {
+    max-height: 88vh; overflow-y: auto;
+    border-radius: 6px;
+    border: 11px solid transparent;
+    background:
+      linear-gradient(var(--paper), var(--paper)) padding-box,
+      repeating-linear-gradient(135deg,
+        var(--berry) 0 14px, #fff 14px 28px,
+        var(--holly) 28px 42px, #fff 42px 56px) border-box;
+    box-shadow: 0 24px 60px rgba(0,0,0,.55);
+  }
+  .inner { position: relative; padding: 3.6rem 1.6rem 3.8rem; }
+
+  .dateline {
+    font-family: "Caveat", cursive; font-size: 1.25rem;
+    text-align: right; color: var(--berry); margin: 0 0 .6rem;
+  }
+  .letter-title {
+    font-family: "Fraunces", Georgia, serif; font-size: 1.6rem;
+    margin: 0 0 .8rem; color: var(--pine-2);
+  }
+  .greeting, .signoff { font-family: "Caveat", cursive; font-size: 1.7rem; margin: 0 0 .5rem; }
+  .body {
+    font-family: "Caveat", cursive; font-weight: 500;
+    font-size: 1.55rem; line-height: 1.35;
+    white-space: pre-line; margin: 0 0 1.2rem;
+  }
+  .signoff { text-align: right; margin: 1.2rem 0 0; color: var(--berry); }
+
+  .photos { display: grid; gap: 1.4rem; margin: 1.4rem 0; justify-items: center; }
+  .polaroid {
+    background: #fff; padding: 10px 10px 8px; margin: 0;
+    box-shadow: 0 4px 12px rgba(0,0,0,.25);
+    transform: rotate(-2deg); max-width: 92%; position: relative;
+  }
+  .polaroid:nth-child(even) { transform: rotate(2.2deg); }
+  .polaroid::before { /* tape */
+    content: ""; position: absolute; top: -12px; left: 50%;
+    width: 84px; height: 24px; margin-left: -42px; transform: rotate(-3deg);
+    background: rgba(240,140,176,.6);
+  }
+  .polaroid img { display: block; max-width: 100%; max-height: 340px; }
+  .polaroid figcaption {
+    font-family: "Caveat", cursive; font-size: 1.35rem;
+    text-align: center; padding-top: .35rem;
+  }
+
+  .sticker { position: absolute; width: 3.4rem; height: 3.4rem; font-size: 2.6rem; line-height: 1;
+    display: grid; place-items: center; user-select: none; pointer-events: none;
+    filter: drop-shadow(0 2px 2px rgba(0,0,0,.25)); }
+  .sticker img { width: 100%; height: 100%; object-fit: contain; }
+  .s0 { top: 12px;    right: 14px; transform: rotate(12deg); }
+  .s1 { bottom: 12px; left: 14px;  transform: rotate(-10deg); }
+  .s2 { top: 12px;    left: 14px;  transform: rotate(-14deg); }
+  .s3 { bottom: 12px; right: 14px; transform: rotate(9deg); }
+
+  .close {
+    position: sticky; bottom: 0; display: block; margin: 0 auto 1rem;
+    background: var(--berry); color: #fff; border: 0; border-radius: 999px;
+    padding: .6rem 1.6rem; font: 600 1rem "Nunito", sans-serif; cursor: pointer;
+  }
+  .close:focus-visible { outline: 3px solid var(--holly); outline-offset: 2px; }
+
+  @media (prefers-reduced-motion: reduce) {
+    .door, .door.shake, dialog[open] { animation: none; transition: none; }
+  }
+</style>
+</head>
+<body>
+<div class="snow" id="snow" aria-hidden="true"></div>
+
+<header>
+  <h1 id="page-title">Advent Calendar</h1>
+  <p id="page-sub"></p>
+</header>
+
+<main>
+  <div class="grid" id="grid"></div>
+  <div class="toast" id="toast" role="status"></div>
+</main>
+
+<dialog id="modal">
+  <div class="paper">
+    <div class="inner" id="letter"></div>
+    <button class="close" id="close">Close</button>
+  </div>
+</dialog>
+
+<script>
+/* =====================================================================
+   EDIT THIS PART
+   ===================================================================== */
+const YEAR = 2026;                       // the year the calendar runs in
+const TO   = "Name";                     // who the letters are for  ("Dear Name,")
+const FROM = "Mara";                     // who signs them
+const PAGE_TITLE = "Advent Calendar";
+const PAGE_SUB   = "One door a day. No peeking ahead!";
+
+/* Each door = one letter.
+   title    : optional heading ("" for none)
+   text     : the letter. Use \n for a new line.
+   photos   : list of { src: "photos/day1.jpg", caption: "optional" }
+   stickers : up to 4. Either an emoji ("🎄") or an image file
+              ("stickers/star.png"). Placed in the letter's corners.
+   signoff  : optional, replaces FROM for this letter                   */
+const DOORS = [
+  { title: "", text: "Your letter for day 1 goes here.", photos: [{ src: "photos/day1.jpg", caption: "Add a caption" }], stickers: ["🎄", "⭐"] },
+  { title: "", text: "Your letter for day 2 goes here.", photos: [], stickers: ["🎁"] },
+  { title: "", text: "Your letter for day 3 goes here.", photos: [], stickers: ["❄️"] },
+  { title: "", text: "Your letter for day 4 goes here.", photos: [], stickers: ["🦌"] },
+  { title: "", text: "Your letter for day 5 goes here.", photos: [], stickers: ["🍪"] },
+  { title: "", text: "Your letter for day 6 goes here.", photos: [], stickers: ["🔔"] },
+  { title: "", text: "Your letter for day 7 goes here.", photos: [], stickers: ["🧦"] },
+  { title: "", text: "Your letter for day 8 goes here.", photos: [], stickers: ["🎀"] },
+  { title: "", text: "Your letter for day 9 goes here.", photos: [], stickers: ["⛄"] },
+  { title: "", text: "Your letter for day 10 goes here.", photos: [], stickers: ["🎄"] },
+  { title: "", text: "Your letter for day 11 goes here.", photos: [], stickers: ["⭐"] },
+  { title: "", text: "Your letter for day 12 goes here.", photos: [], stickers: ["🎁"] },
+  { title: "", text: "Your letter for day 13 goes here.", photos: [], stickers: ["❄️"] },
+  { title: "", text: "Your letter for day 14 goes here.", photos: [], stickers: ["🦌"] },
+  { title: "", text: "Your letter for day 15 goes here.", photos: [], stickers: ["🍪"] },
+  { title: "", text: "Your letter for day 16 goes here.", photos: [], stickers: ["🔔"] },
+  { title: "", text: "Your letter for day 17 goes here.", photos: [], stickers: ["🧦"] },
+  { title: "", text: "Your letter for day 18 goes here.", photos: [], stickers: ["🎀"] },
+  { title: "", text: "Your letter for day 19 goes here.", photos: [], stickers: ["⛄"] },
+  { title: "", text: "Your letter for day 20 goes here.", photos: [], stickers: ["🎄"] },
+  { title: "", text: "Your letter for day 21 goes here.", photos: [], stickers: ["⭐"] },
+  { title: "", text: "Your letter for day 22 goes here.", photos: [], stickers: ["🎁"] },
+  { title: "", text: "Your letter for day 23 goes here.", photos: [], stickers: ["❄️"] },
+  { title: "", text: "Your letter for day 24 goes here.", photos: [], stickers: ["🎅", "🎄", "⭐", "🎁"] }
+];
+/* =====================================================================
+   END OF EDIT SECTION
+   ===================================================================== */
+
+const MONTH = "December";
+const $ = id => document.getElementById(id);
+const grid = $("grid"), toast = $("toast"), modal = $("modal"), letter = $("letter");
+const STORE_KEY = "advent-opened-" + YEAR;
+
+$("page-title").textContent = PAGE_TITLE;
+$("page-sub").textContent = PAGE_SUB;
+document.title = PAGE_TITLE;
+
+/* snowflakes (skipped if the viewer prefers reduced motion) */
+if (!matchMedia("(prefers-reduced-motion: reduce)").matches) {
+  const snow = $("snow");
+  for (let i = 0; i < 36; i++) {
+    const f = document.createElement("span");
+    f.className = "flake";
+    f.textContent = i % 3 ? "\u2744" : "\u2745";
+    f.style.left = Math.random() * 100 + "vw";
+    f.style.fontSize = (10 + Math.random() * 16) + "px";
+    f.style.opacity = 0.35 + Math.random() * 0.55;
+    f.style.animationDuration = (9 + Math.random() * 12) + "s";
+    f.style.animationDelay = (-Math.random() * 20) + "s";
+    f.style.setProperty("--drift", (Math.random() * 80 - 40) + "px");
+    snow.appendChild(f);
+  }
+}
+
+/* how many doors are unlocked (device date). Test: add ?day=10 to the address */
+function unlockedDays() {
+  const o = parseInt(new URLSearchParams(location.search).get("day"), 10);
+  if (!isNaN(o)) return Math.max(0, Math.min(24, o));
+  const now = new Date();
+  const today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+  const days = Math.round((today - new Date(YEAR, 11, 1)) / 86400000) + 1;
+  return Math.max(0, Math.min(24, days));
+}
+const loadOpened = () => { try { return JSON.parse(localStorage.getItem(STORE_KEY)) || []; } catch (e) { return []; } };
+const saveOpened = l => { try { localStorage.setItem(STORE_KEY, JSON.stringify(l)); } catch (e) {} };
+
+function el(tag, cls, text) {
+  const e = document.createElement(tag);
+  if (cls) e.className = cls;
+  if (text) e.textContent = text;
+  return e;
+}
+
+function buildLetter(n, d) {
+  letter.replaceChildren();
+
+  (d.stickers || []).slice(0, 4).forEach((s, i) => {
+    const st = el("div", "sticker s" + i);
+    if (/[./]/.test(s)) {
+      const img = document.createElement("img");
+      img.src = s; img.alt = "";
+      img.onerror = () => st.remove();
+      st.appendChild(img);
+    } else {
+      st.textContent = s;
+    }
+    letter.appendChild(st);
+  });
+
+  letter.appendChild(el("p", "dateline", MONTH + " " + n));
+  if (d.title) letter.appendChild(el("h2", "letter-title", d.title));
+  letter.appendChild(el("p", "greeting", "Dear " + TO + ","));
+  letter.appendChild(el("p", "body", d.text));
+
+  if (d.photos && d.photos.length) {
+    const wrap = el("div", "photos");
+    d.photos.forEach(p => {
+      const fig = el("figure", "polaroid");
+      const img = document.createElement("img");
+      img.src = p.src; img.alt = p.caption || ""; img.loading = "lazy";
+      img.onerror = () => fig.remove(); // wrong file name: skip it instead of showing a broken image
+      fig.appendChild(img);
+      if (p.caption) fig.appendChild(el("figcaption", "", p.caption));
+      wrap.appendChild(fig);
+    });
+    letter.appendChild(wrap);
+  }
+
+  letter.appendChild(el("p", "signoff", (d.signoff || FROM) + " \u2665"));
+  $("modal").querySelector(".paper").scrollTop = 0;
+}
+
+const unlocked = unlockedDays();
+const opened = loadOpened();
+
+DOORS.forEach((d, i) => {
+  const n = i + 1;
+  const btn = el("button", "door");
+  btn.appendChild(el("span", "num", String(n)));
+  btn.setAttribute("aria-label", "Door " + n);
+  if (n > unlocked) btn.classList.add("locked");
+  if (n === unlocked) btn.classList.add("today");
+  if (opened.includes(n)) btn.classList.add("opened");
+
+  btn.addEventListener("click", () => {
+    if (n > unlocked) {
+      btn.classList.remove("shake");
+      void btn.offsetWidth;
+      btn.classList.add("shake");
+      toast.textContent = "Door " + n + " opens on " + MONTH + " " + n + ".";
+      return;
+    }
+    toast.textContent = "";
+    buildLetter(n, d);
+    modal.showModal();
+    if (!opened.includes(n)) {
+      opened.push(n);
+      saveOpened(opened);
+      btn.classList.add("opened");
+    }
+  });
+  grid.appendChild(btn);
+});
+
+$("close").addEventListener("click", () => modal.close());
+modal.addEventListener("click", e => { if (e.target === modal) modal.close(); });
+if (unlocked === 0) toast.textContent = "The calendar starts on " + MONTH + " 1.";
+</script>
+</body>
+</html>
