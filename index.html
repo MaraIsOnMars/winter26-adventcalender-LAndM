@@ -9,21 +9,25 @@
 <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Nunito:wght@400;600&display=swap" rel="stylesheet">
 <style>
   :root {
-    --pine: #123a2c;
-    --pine-2: #1c5740;
-    --holly: #2f8a62;
+    --pine: #10451d;
+    --pine-2: #18300f;
+    --holly: #cb0b0a;
     --pink: #f08cb0;
     --blush: #ffd6e5;
-    --berry: #d93f7f;
+    --berry: #0fb643;
     --paper: #fff6f8;
     --ink: #4a2a38;
+
+    /* page background (warm dark brown, like the wooden table in your photos) */
+    --bg-top: #2e1b15;
+    --bg-bottom: #140b09;
   }
   * { box-sizing: border-box; }
   html, body { margin: 0; }
   body {
     background:
-      radial-gradient(ellipse 80% 40% at 50% 0%, rgba(240,140,176,.22), transparent 70%),
-      linear-gradient(var(--pine-2), var(--pine));
+      radial-gradient(ellipse 80% 40% at 50% 0%, rgb(242, 169, 0, 0.20), transparent 80%),
+      linear-gradient(var(--bg-top), var(--bg-bottom));
     background-attachment: fixed;
     color: #fff;
     font-family: "Nunito", system-ui, sans-serif;
@@ -41,65 +45,211 @@
     to { transform: translate3d(var(--drift), 112vh, 0) rotate(360deg); }
   }
 
+  /* gold stars and sparkles */
+  .spark {
+    position: absolute; top: -8vh; color: #ffd36b;
+    text-shadow: 0 0 6px rgba(255,200,80,.9), 0 0 14px rgba(255,190,60,.5);
+    animation: fallStar linear infinite, twinkle ease-in-out infinite;
+  }
+  @keyframes fallStar { to { transform: translate3d(var(--drift), 112vh, 0); } }
+  @keyframes twinkle { 0%, 100% { opacity: .25; } 50% { opacity: 1; } }
+
   header, main, .toast { position: relative; z-index: 1; }
   header { text-align: center; margin-bottom: 2rem; }
   h1 {
     font-family: "Fraunces", Georgia, serif;
     font-weight: 700;
     font-size: clamp(2.1rem, 7vw, 3.4rem);
-    color: var(--blush);
+    color: var(#f1dfc8);
     margin: 0 0 .4rem;
   }
-  header p { margin: 0; color: #cfe9dc; }
+  header p { margin: 0; color: #f1dfc8; }
 
-  /* ---------- doors (gift boxes) ---------- */
+  /* ---------- doors (wrapped gift boxes) ---------- */
   .grid {
     display: grid;
     grid-template-columns: repeat(4, 1fr);
-    gap: clamp(.6rem, 2vw, 1.1rem);
+    gap: clamp(.7rem, 2.4vw, 1.2rem);
     max-width: 720px;
     margin: 0 auto;
   }
   @media (min-width: 640px) { .grid { grid-template-columns: repeat(6, 1fr); } }
 
   .door {
-    --base: var(--pink); --ribbon: var(--holly);
     aspect-ratio: 1;
-    border: 0;
-    border-radius: 8px;
+    border: 0; padding: 0;
+    border-radius: 6px;
     cursor: pointer;
     position: relative;
-    background-color: var(--base);
-    background-image:
-      linear-gradient(var(--ribbon), var(--ribbon)),
-      linear-gradient(var(--ribbon), var(--ribbon));
-    background-size: 18% 100%, 100% 18%;
-    background-position: center, center;
-    background-repeat: no-repeat;
-    box-shadow: 0 5px 12px rgba(0,0,0,.35);
+    background: var(--wrap);
+    box-shadow: 0 7px 14px rgba(0,0,0,.5);
     transition: transform .2s;
   }
-  .door:nth-child(even) { --base: var(--holly); --ribbon: var(--pink); }
-  .door .num {
-    position: absolute; inset: 0; margin: auto;
-    width: 52%; height: 52%;
-    display: grid; place-items: center;
-    background: var(--paper); color: var(--berry);
-    border-radius: 50%;
-    font-family: "Fraunces", Georgia, serif; font-weight: 700;
-    font-size: clamp(1rem, 4.4vw, 1.6rem);
-    box-shadow: 0 2px 5px rgba(0,0,0,.3);
+  /* soft light + shade over the wrapping paper */
+  .door::before {
+    content: ""; position: absolute; inset: 0; border-radius: inherit; pointer-events: none;
+    background: linear-gradient(155deg, rgba(255,255,255,.16), transparent 45%, rgba(0,0,0,.28));
   }
-  .door:nth-child(even) .num { color: var(--pine-2); }
+
+  /* ribbon bands (width set per box with --rw) */
+  .rv, .rh { position: absolute; background: var(--rib); box-shadow: 0 1px 2px rgba(0,0,0,.3); }
+  .rv { left: calc(50% - var(--rw, 18%) / 2); width: var(--rw, 18%); top: 0; bottom: 0; }
+  .rh { top: calc(50% - var(--rw, 18%) / 2); height: var(--rw, 18%); left: 0; right: 0; }
+
+  /* bow (drawn as an SVG, colored by the variables of each box) */
+  .bow {
+    position: absolute; left: 50%; top: 50%; width: 74%; height: auto;
+    transform: translate(-50%, -50%);
+    filter: brightness(.85) drop-shadow(0 2px 2px rgba(0,0,0,.45)); /* brightness: lower = darker */
+  }
+  .b1 { fill: var(--bow); stroke: var(--bow-dark); stroke-width: 1.2; stroke-linejoin: round; }
+  .b3 { fill: var(--bow-dark); opacity: .5; }
+  .b5 { fill: none; stroke: #fff; stroke-width: 1.6; stroke-linecap: round; opacity: .28; }
+
+  /* little pine sprig behind the bow */
+  .sprig {
+    position: absolute; left: 50%; top: 50%; width: 76%; height: auto;
+    transform: translate(-50%, -50%) rotate(-38deg);
+  }
+  .sp-out, .sp-in { fill: none; stroke-linecap: round; }
+  .sp-out { stroke: #143f27; stroke-width: 7; }
+  .sp-in  { stroke: #58a96f; stroke-width: 3.2; }
+
+  /* gold bell (only on some boxes) */
+  .bell {
+    display: var(--bell, none);
+    position: absolute; left: 42.5%; top: 55%; width: 15%; aspect-ratio: 1; border-radius: 50%;
+    background: radial-gradient(circle at 35% 30%, #f8e4a0, #b88a2e 70%, #7a5516);
+    box-shadow: 0 1px 3px rgba(0,0,0,.5);
+  }
+  .bell::after {
+    content: ""; position: absolute; left: 20%; right: 20%; top: 62%; height: 1.5px;
+    background: rgba(70,40,5,.7);
+  }
+
+  /* gift tag with the day number */
+  .tag {
+    position: absolute; right: 5%; bottom: 6%;
+    min-width: 38%; padding: .2em .35em .14em;
+    background: #f3e7cf; color: #5a1020;
+    border-radius: 3px 8px 3px 3px;
+    font-family: "Fraunces", Georgia, serif; font-weight: 700;
+    font-size: clamp(.8rem, 3.6vw, 1.15rem); line-height: 1; text-align: center;
+    transform: rotate(8deg);
+    box-shadow: 0 2px 4px rgba(0,0,0,.4);
+  }
+  .tag::before {
+    content: ""; position: absolute; top: 3px; left: 4px;
+    width: 4px; height: 4px; border-radius: 50%; background: #3b1f1a;
+  }
+
+  /* six different wrapping styles, repeated down the grid.
+     --wrap = paper, --rib = ribbon band, --bow / --bow-dark = bow colors */
+  .door:nth-child(6n+1) { /* burgundy with gold dots, soft gold ribbon */
+    --wrap:
+      radial-gradient(circle, #d9b866 1px, transparent 1.6px) 0 0 / 14px 14px,
+      radial-gradient(circle, #d9b866 1px, transparent 1.6px) 7px 7px / 14px 14px,
+      #6e1423;
+    --rib: #f2d36b; --bow: #f5dc7d; --bow-dark: #c9a23a; --rw: 10%;
+  }
+  .door:nth-child(6n+2) { /* forest green, moss velvet, bell */
+    --wrap: linear-gradient(135deg, #2a6044, #1c4a33);
+    --rib: #6f8133; --bow: #829739; --bow-dark: #4f5f22; --bell: block;
+  }
+  .door:nth-child(6n+3) { /* cream, red ribbon with cream stripe */
+    --wrap: radial-gradient(circle, rgba(139,26,43,.35) 1px, transparent 1.6px) 0 0 / 16px 16px, #eee2c8;
+    --rib: #b3202f; --bow: #b3202f; --bow-dark: #6e0f1c;
+  }
+  .door:nth-child(6n+4) { /* green with gold trees, cream ribbon */
+    --wrap:
+      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='18' height='18' viewBox='0 0 24 24'%3E%3Cpath d='M12 3 17 11h-3l5 7H5l5-7H7z' fill='none' stroke='%23d9b866' stroke-width='1.5' stroke-linejoin='round'/%3E%3C/svg%3E") 0 0 / 18px 18px,
+      #2b5d42;
+    --rib: #eadfc2; --bow: #f1e7cd; --bow-dark: #c4b38a;
+  }
+  .door:nth-child(6n+5) { /* burgundy with gold dots, cream ribbon, bell */
+    --wrap:
+      radial-gradient(circle, #d9b866 1px, transparent 1.6px) 0 0 / 14px 14px,
+      radial-gradient(circle, #d9b866 1px, transparent 1.6px) 7px 7px / 14px 14px,
+      #6e1423;
+    --rib: #eadfc2; --bow: #f1e7cd; --bow-dark: #c4b38a; --bell: block;
+  }
+  .door:nth-child(6n+6) { /* cream paper, dark green velvet */
+    --wrap: radial-gradient(circle, rgba(139,26,43,.35) 1px, transparent 1.6px) 0 0 / 16px 16px, #eee2c8;
+    --rib: #1b4a30; --bow: #226240; --bow-dark: #0f2f1e;
+  }
+
+  /* ribbon types, one per box style
+     1 thin gold satin | 2 grosgrain edges | 3 red with cream stripe | 4 stitched linen | 5 thin cream satin | 6 gold stripe
+     (delete a rule to get a plain flat ribbon on that box) */
+  .door:nth-child(6n+2) .rv { background: linear-gradient(90deg, transparent 0 10%, rgba(255,255,255,.35) 10% 16%, transparent 16% 84%, rgba(255,255,255,.35) 84% 90%, transparent 90%), var(--rib); }
+  .door:nth-child(6n+2) .rh { background: linear-gradient(180deg, transparent 0 10%, rgba(255,255,255,.35) 10% 16%, transparent 16% 84%, rgba(255,255,255,.35) 84% 90%, transparent 90%), var(--rib); }
+
+  .door:nth-child(6n+3) .rv { background: linear-gradient(90deg, transparent 40%, #f6efe0 40% 60%, transparent 60%), var(--rib); }
+  .door:nth-child(6n+3) .rh { background: linear-gradient(180deg, transparent 40%, #f6efe0 40% 60%, transparent 60%), var(--rib); }
+
+  .door:nth-child(6n+4) .rv {
+    background:
+      repeating-linear-gradient(180deg, #b9302a 0 4px, transparent 4px 8px) 3px 0 / 1.5px 100% no-repeat,
+      repeating-linear-gradient(180deg, #b9302a 0 4px, transparent 4px 8px) calc(100% - 3px) 0 / 1.5px 100% no-repeat,
+      var(--rib);
+  }
+  .door:nth-child(6n+4) .rh {
+    background:
+      repeating-linear-gradient(90deg, #b9302a 0 4px, transparent 4px 8px) 0 3px / 100% 1.5px no-repeat,
+      repeating-linear-gradient(90deg, #b9302a 0 4px, transparent 4px 8px) 0 calc(100% - 3px) / 100% 1.5px no-repeat,
+      var(--rib);
+  }
+
+  .door:nth-child(6n+5) { --rw: 10%; }
+
+  .door:nth-child(6n+6) .rv { background: linear-gradient(90deg, transparent 44%, #d9b866 44% 56%, transparent 56%), var(--rib); }
+  .door:nth-child(6n+6) .rh { background: linear-gradient(180deg, transparent 44%, #d9b866 44% 56%, transparent 56%), var(--rib); }
+
   .door:hover:not(.locked) { transform: translateY(-3px) rotate(-1.5deg); }
   .door:focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
 
-  .door.locked { filter: saturate(.4) brightness(.7); cursor: not-allowed; }
-  .door.today { box-shadow: 0 0 0 3px #fff, 0 0 22px 4px rgba(255,214,229,.7); }
-  .door.opened { opacity: .72; }
-  .door.opened::after {
-    content: "\2665"; position: absolute; top: 4px; right: 7px;
-    color: #fff; font-size: .9rem;
+  .door.locked { filter: saturate(.55) brightness(.8); cursor: not-allowed; }
+  .door.today { box-shadow: 0 0 0 3px #ffe9a8, 0 0 22px 4px rgba(255,214,140,.65); }
+  /* opened = unwrapped: the bow, sprig and bell disappear */
+  .door.opened { opacity: .85; }
+  .door.opened .bow, .door.opened .sprig, .door.opened .bell { display: none; }
+  .door.opened .tag { transform: rotate(-8deg); }
+
+
+  .door { container-type: inline-size; }   /* lets the note's text size follow the box size (cqw) */
+  .note {
+    --note-bg: #fffaf0;
+    display: none;
+    position: absolute; left: 50%; top: 42%; width: 88%;
+    transform: translate(-50%, -50%) rotate(-4deg);
+    filter: drop-shadow(0 2px 3px rgba(0,0,0,.4));
+    font-family: "Caveat", cursive; font-weight: 700;
+    font-size: clamp(.7rem, 3vw, 1rem);
+    font-size: 14cqw;
+    line-height: 1.05; text-align: center;
+  }
+  .door.opened .note { display: block; }
+  .note-paper {
+    position: relative; display: block;
+    background: var(--note-bg); color: #5a1020;
+    padding: .5em .55em;
+    text-wrap: balance;
+  }
+
+  .door:is(:nth-child(4n+3), :nth-child(4n+4)) .note-paper::after {
+    left: 0; right: 0; bottom: -.38em; height: .4em;
+    background: radial-gradient(circle .4em at 50% 0, var(--note-bg) 95%, transparent 100%) 0 0 / .8em 100%;
+    background-repeat: round;
+  }
+  .door:is(:nth-child(4n+3), :nth-child(4n+4)) .note::before {
+    left: -.38em; top: 0; bottom: 0; width: .4em;
+    background: radial-gradient(circle .4em at 100% 50%, var(--note-bg) 95%, transparent 100%) 0 0 / 100% .8em;
+    background-repeat: round;
+  }
+  .door:is(:nth-child(4n+3), :nth-child(4n+4)) .note::after {
+    right: -.38em; top: 0; bottom: 0; width: .4em;
+    background: radial-gradient(circle .4em at 0 50%, var(--note-bg) 95%, transparent 100%) 0 0 / 100% .8em;
+    background-repeat: round;
   }
   .door.shake { animation: shake .4s; }
   @keyframes shake { 25% { transform: translateX(-5px); } 75% { transform: translateX(5px); } }
@@ -112,7 +262,7 @@
     width: calc(100% - 1.5rem); max-width: 520px; max-height: none; overflow: visible;
     color: var(--ink);
   }
-  dialog::backdrop { background: rgba(8,28,20,.8); }
+  dialog::backdrop { background: rgba(20,10,8,.82); }
   dialog[open] { animation: rise .5s cubic-bezier(.2,.8,.3,1); }
   @keyframes rise {
     from { transform: translateY(50px) rotate(-3deg) scale(.92); opacity: 0; }
@@ -133,7 +283,7 @@
 
   .dateline {
     font-family: "Caveat", cursive; font-size: 1.25rem;
-    text-align: right; color: var(--berry); margin: 0 0 .6rem;
+    text-align: right; color: var(--holly); margin: 0 0 .6rem;
   }
   .letter-title {
     font-family: "Fraunces", Georgia, serif; font-size: 1.6rem;
@@ -143,9 +293,9 @@
   .body {
     font-family: "Caveat", cursive; font-weight: 500;
     font-size: 1.55rem; line-height: 1.35;
-    white-space: pre-line; margin: 0 0 1.2rem;
+    white-space: pre-wrap; tab-size: 4; margin: 0 0 1.2rem;
   }
-  .signoff { text-align: right; margin: 1.2rem 0 0; color: var(--berry); }
+  .signoff { text-align: right; margin: 1.2rem 0 0; color: var(--pink); white-space: pre-line; }
 
   .photos { display: grid; gap: 1.4rem; margin: 1.4rem 0; justify-items: center; }
   .polaroid {
@@ -206,48 +356,52 @@
   </div>
 </dialog>
 
+
 <script>
+
 /* =====================================================================
    EDIT THIS PART
    ===================================================================== */
 const YEAR = 2026;                       // the year the calendar runs in
-const TO   = "Name";                     // who the letters are for  ("Dear Name,")
-const FROM = "Mara";                     // who signs them
-const PAGE_TITLE = "Advent Calendar";
-const PAGE_SUB   = "One door a day. No peeking ahead!";
+const TO   = "Leo";                      // who the letters are for  ("Dear Name,")
+const FROM = "Always yours,\n - Mara";                     // who signs them
+const PAGE_TITLE = "Leo's Advent Calendar";
+const PAGE_SUB   = "One letter for each day until Christmas 🎄";
 
 /* Each door = one letter.
    title    : optional heading ("" for none)
+   note     : a few words shown on the box after it is opened ("" = a little heart)
    text     : the letter. Use \n for a new line.
    photos   : list of { src: "photos/day1.jpg", caption: "optional" }
    stickers : up to 4. Either an emoji ("🎄") or an image file
               ("stickers/star.png"). Placed in the letter's corners.
    signoff  : optional, replaces FROM for this letter                   */
 const DOORS = [
-  { title: "", text: "Your letter for day 1 goes here.", photos: [{ src: "photos/day1.jpg", caption: "Add a caption" }], stickers: ["🎄", "⭐"] },
-  { title: "", text: "Your letter for day 2 goes here.", photos: [], stickers: ["🎁"] },
-  { title: "", text: "Your letter for day 3 goes here.", photos: [], stickers: ["❄️"] },
-  { title: "", text: "Your letter for day 4 goes here.", photos: [], stickers: ["🦌"] },
-  { title: "", text: "Your letter for day 5 goes here.", photos: [], stickers: ["🍪"] },
-  { title: "", text: "Your letter for day 6 goes here.", photos: [], stickers: ["🔔"] },
-  { title: "", text: "Your letter for day 7 goes here.", photos: [], stickers: ["🧦"] },
-  { title: "", text: "Your letter for day 8 goes here.", photos: [], stickers: ["🎀"] },
-  { title: "", text: "Your letter for day 9 goes here.", photos: [], stickers: ["⛄"] },
-  { title: "", text: "Your letter for day 10 goes here.", photos: [], stickers: ["🎄"] },
-  { title: "", text: "Your letter for day 11 goes here.", photos: [], stickers: ["⭐"] },
-  { title: "", text: "Your letter for day 12 goes here.", photos: [], stickers: ["🎁"] },
-  { title: "", text: "Your letter for day 13 goes here.", photos: [], stickers: ["❄️"] },
-  { title: "", text: "Your letter for day 14 goes here.", photos: [], stickers: ["🦌"] },
-  { title: "", text: "Your letter for day 15 goes here.", photos: [], stickers: ["🍪"] },
-  { title: "", text: "Your letter for day 16 goes here.", photos: [], stickers: ["🔔"] },
-  { title: "", text: "Your letter for day 17 goes here.", photos: [], stickers: ["🧦"] },
-  { title: "", text: "Your letter for day 18 goes here.", photos: [], stickers: ["🎀"] },
-  { title: "", text: "Your letter for day 19 goes here.", photos: [], stickers: ["⛄"] },
-  { title: "", text: "Your letter for day 20 goes here.", photos: [], stickers: ["🎄"] },
-  { title: "", text: "Your letter for day 21 goes here.", photos: [], stickers: ["⭐"] },
-  { title: "", text: "Your letter for day 22 goes here.", photos: [], stickers: ["🎁"] },
-  { title: "", text: "Your letter for day 23 goes here.", photos: [], stickers: ["❄️"] },
-  { title: "", text: "Your letter for day 24 goes here.", photos: [], stickers: ["🎅", "🎄", "⭐", "🎁"] }
+  { title: "", note: "Happy", text: "\n  Hi hi hello, as you probably guessed most of these letters won't be too formal, but they will follow a little pattern. Anddd Mara will try her best to keep them short and sweet.\n\n   Just a little something to hopefully make you smile that gorgeous smile of yours that I am totally in love with.\n\n  Anywayyys...\n\n  Today's theme is 'Happy', a word that, over the past six month, I've started to associate with you a lot. You really make me so so happy Leo, sometimes it's a bit hard to describe, but I try my best.\n\n You're one of the sweetest, most amazing people I've ever had the pleasure of meeting, and even tho our meeting itself was a bit.. 'unusual' let's say, it got me you. One of the most beautiful souls 💕. Sometimes it can be a bit hard for me to really conceptualize that this thoughtful, gentle, patient man is all mine, and he just pours all his love into my heart every day. But you are, and I simply adore you for it.\n\n   I keep joking about you giving me wrinkles cus you make me smile so so much, but I would absolutely love them. I really can't wait to get old with you, to live through all of the adventures we will go on, all the smiles and laughter and pure joy.\n \nAnd each time I would look in the mirror, I would remember all of them, and remember you 💕.\n \n  I know it won't always be easy, but with you, even the hard, stressful days have a sparkle of joy happiness in them. Like when there's a storm outside and it feels as if it's ruining everything, but then you're there and it's like my whole world is calm again, and nothing seems impossible anymore.\n  You somehow manage to put a smile on my face even when when I'm sad, I could be crying and hating everyone and everything (never you tho) and you'd still manage to steal a laugh from me.\n  It's one of my favorite magic tricks of yours ✨\n\n  So thank you Leo, for all the happiness you've filled my days with, and I hope I make you just as happy, since your smile is really the most beautiful thing I've ever seen 💕." , 
+  photos: [{ src: "photoday1.png", caption: "<3" },{ src: "photos1day1.png", caption: "My heart was yours before my brain could catch up" }], stickers: ["🎀"] },
+  { title: "", note: "Sad", text: "No cheating love 🎀", photos: [], stickers: ["🎀"] },
+  { title: "", note: "Half a year ✨", text: "No cheating love 🎀", photos: [], stickers: ["🎀"] },
+  { title: "", note: "thoughts on love", text: "No cheating love 🎀", photos: [], stickers: ["🎀"] },
+  { title: "", note: "Late at night", text: "No cheating love 🎀", photos: [], stickers: ["🎀"] },
+  { title: "", note: "Early in the morning", text: "No cheating love 🎀", photos: [], stickers: ["🎀"] },
+  { title: "", note: "Holly yap", text: "No cheating love 🎀", photos: [], stickers: ["🎀"] },
+  { title: "", note: "Laughing", text: "No cheating love 🎀", photos: [], stickers: ["🎀"] },
+  { title: "", note: "Crying", text: "No cheating love 🎀", photos: [], stickers: ["🎀"] },
+  { title: "", note: "In between", text: "No cheating love 🎀", photos: [], stickers: ["🎀"] },
+  { title: "", note: "Overthinking", text: "No cheating love 🎀", photos: [], stickers: ["🎀"] },
+  { title: "", note: "Your Magic", text: "No cheating love 🎀", photos: [], stickers: ["🎀"] },
+  { title: "", note: "My magic", text: "No cheating love 🎀", photos: [], stickers: ["🎀"] },
+  { title: "", note: "Insecurities", text: "No cheating love 🎀", photos: [], stickers: ["🎀"] },
+  { title: "", note: "The smallest of acts", text: "No cheating love 🎀", photos: [], stickers: ["🎀"] },
+  { title: "", note: "The biggest of feelings", text: "No cheating love 🎀", photos: [], stickers: ["🎀"] },
+  { title: "", note: "Hate it when I'm wrong", text: "No cheating love 🎀", photos: [], stickers: ["🎀"] },
+  { title: "", note: "Love it when I'm right", text: "No cheating love 🎀", photos: [], stickers: ["🎀"] },
+  { title: "", note: "Always yours", text: "No cheating love 🎀", photos: [], stickers: ["🎀"] },
+  { title: "", note: "Ich liebe dich", text: "No cheating love 🎀", photos: [], stickers: ["🎀"] },
+  { title: "", note: "", text: "No cheating love 🎀", photos: [], stickers: ["🎀"] },
+  { title: "", note: "", text: "No cheating love 🎀", photos: [], stickers: ["🎀"] },
+  { title: "", note: "", text: "No cheating love 🎀", photos: [], stickers: ["🎀"] },
+  { title: "", note: "Frohe Weihnachten", text: "No cheating love 🎀", photos: [], stickers: ["🎀","🎁"] }
 ];
 /* =====================================================================
    END OF EDIT SECTION
@@ -262,10 +416,12 @@ $("page-title").textContent = PAGE_TITLE;
 $("page-sub").textContent = PAGE_SUB;
 document.title = PAGE_TITLE;
 
-/* snowflakes (skipped if the viewer prefers reduced motion) */
+/* falling snow + gold sparkles (skipped if the viewer prefers reduced motion) */
+const SNOW_COUNT = 36;      // white snowflakes (0 = none)
+const SPARKLE_COUNT = 30;   // gold stars and sparkles (0 = none)
 if (!matchMedia("(prefers-reduced-motion: reduce)").matches) {
   const snow = $("snow");
-  for (let i = 0; i < 36; i++) {
+  for (let i = 0; i < SNOW_COUNT; i++) {
     const f = document.createElement("span");
     f.className = "flake";
     f.textContent = i % 3 ? "\u2744" : "\u2745";
@@ -276,6 +432,18 @@ if (!matchMedia("(prefers-reduced-motion: reduce)").matches) {
     f.style.animationDelay = (-Math.random() * 20) + "s";
     f.style.setProperty("--drift", (Math.random() * 80 - 40) + "px");
     snow.appendChild(f);
+  }
+  const STARS = ["\u2726", "\u2727", "\u2605", "\u2726"];
+  for (let i = 0; i < SPARKLE_COUNT; i++) {
+    const st = document.createElement("span");
+    st.className = "spark";
+    st.textContent = STARS[i % STARS.length];
+    st.style.left = Math.random() * 100 + "vw";
+    st.style.fontSize = (8 + Math.random() * 14) + "px";
+    st.style.animationDuration = (11 + Math.random() * 12) + "s, " + (1.6 + Math.random() * 2.4) + "s";
+    st.style.animationDelay = (-Math.random() * 22) + "s, " + (-Math.random() * 3) + "s";
+    st.style.setProperty("--drift", (Math.random() * 60 - 30) + "px");
+    snow.appendChild(st);
   }
 }
 
@@ -297,6 +465,25 @@ function el(tag, cls, text) {
   if (text) e.textContent = text;
   return e;
 }
+
+/* the drawing inside every gift box: ribbon bands, pine sprig, bow, bell */
+const SPRIG_PATH = "M50 8V92M50 22L30 34M50 22L70 34M50 40L26 54M50 40L74 54M50 58L30 72M50 58L70 72";
+const GIFT_HTML =
+  '<span class="rv"></span><span class="rh"></span>' +
+  '<svg class="sprig" viewBox="0 0 100 100" aria-hidden="true">' +
+    '<path class="sp-out" d="' + SPRIG_PATH + '"/><path class="sp-in" d="' + SPRIG_PATH + '"/></svg>' +
+  '<svg class="bow" viewBox="0 0 120 80" aria-hidden="true">' +
+    '<path class="b1" d="M54 44L34 76L40 72L46 79L64 47Z"/>' +
+    '<path class="b1" d="M66 44L86 76L80 72L74 79L56 47Z"/>' +
+    '<path class="b1" d="M58 38C46 24 30 14 19 14Q14 14 15.8 18.7L18.6 26.2Q20 30 17.6 33.2L11 42Q8 46 12.6 48C28 55 46 48 58 42Z"/>' +
+    '<path class="b1" d="M62 38C74 24 90 14 101 14Q106 14 104.2 18.7L101.4 26.2Q100 30 102.4 33.2L109 42Q112 46 107.4 48C92 55 74 48 62 42Z"/>' +
+    '<path class="b3" d="M56 39C46 28 34 20 26 20Q22 20 23.6 23.6L25.8 28.3Q27 31 25.2 33.4L20.4 39.8Q18 43 21.7 44.6C34 49 46 45 56 41Z"/>' +
+    '<path class="b3" d="M64 39C74 28 86 20 94 20Q98 20 96.4 23.6L94.2 28.3Q93 31 94.8 33.4L99.6 39.8Q102 43 98.3 44.6C86 49 74 45 64 41Z"/>' +
+    '<path class="b5" d="M52 33C42 25 32 20 24 21"/>' +
+    '<path class="b5" d="M68 33C78 25 88 20 96 21"/>' +
+    '<rect class="b1" x="52" y="31" width="16" height="18" rx="6"/>' +
+    '<path class="b5" d="M57 35V45"/></svg>' +
+  '<span class="bell"></span>';
 
 function buildLetter(n, d) {
   letter.replaceChildren();
@@ -343,7 +530,11 @@ const opened = loadOpened();
 DOORS.forEach((d, i) => {
   const n = i + 1;
   const btn = el("button", "door");
-  btn.appendChild(el("span", "num", String(n)));
+  btn.innerHTML = GIFT_HTML;                 // fixed drawing, no user text in it
+  btn.appendChild(el("span", "tag", String(n)));
+  const note = el("span", "note");
+  note.appendChild(el("span", "note-paper", d.note || "\u2665"));
+  btn.appendChild(note);   // few words, or a heart if empty
   btn.setAttribute("aria-label", "Door " + n);
   if (n > unlocked) btn.classList.add("locked");
   if (n === unlocked) btn.classList.add("today");
