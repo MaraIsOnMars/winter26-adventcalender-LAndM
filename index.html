@@ -340,6 +340,21 @@
       #fdc73e 0 14px, #fff 14px 28px,
       #c4161c 28px 42px, #fff 42px 56px) border-box;
 }
+
+  .paper.magic.midnight {
+    box-shadow: 0 0 40px 10px rgba(90,120,255,.55), 0 24px 60px rgba(0,0,0,.55);
+    background:
+      linear-gradient(var(--paper), var(--paper)) padding-box,
+      repeating-linear-gradient(135deg,
+        #f4c430 0 14px, #fff 14px 28px,
+        #213fac 28px 42px, #fff 42px 56px) border-box;
+  }
+  .magic-star.blue {
+    color: #4a6cf7;
+    text-shadow: 0 0 8px rgba(130,160,255,.95), 0 0 20px rgba(70,100,255,.7);
+  }
+
+
   .magic-layer { position: absolute; inset: -140px -120px; z-index: -1; pointer-events: none; }
   .magic-star {
     position: absolute; color: #ffe08a;
@@ -580,7 +595,7 @@ DOORS.forEach((d, i) => {
     toast.textContent = "";
     buildLetter(n, d);
     modal.showModal();
-    if (MAGIC_DOORS.includes(n)) startMagic();
+        if (MAGIC_DOORS[n]) startMagic(MAGIC_DOORS[n]);
     if (!opened.includes(n)) {
       opened.push(n);
       saveOpened(opened);
@@ -591,20 +606,21 @@ DOORS.forEach((d, i) => {
 });
 
 /* ---------- special effect: stars and a golden glow around the letter ---------- */
-const MAGIC_DOORS = [3];   // door numbers that get the effect, e.g. [3, 24]
+const MAGIC_DOORS = { 3: "gold", 5: "midnight" };   // door number: effect name
 const magicLayer = document.createElement("div");
 magicLayer.className = "magic-layer";
 magicLayer.setAttribute("aria-hidden", "true");
 modal.insertBefore(magicLayer, modal.firstChild);   // sits behind the letter
 
-function startMagic() {
+function startMagic(theme) {
   stopMagic();
-  modal.querySelector(".paper").classList.add("magic");
+  modal.querySelector(".paper").classList.add("magic", theme);
   if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
   const STARS = ["\u2726", "\u2727", "\u2605", "\u2726"];
   for (let i = 0; i < 92; i++) {              // twinkling stars (46 = how many)
     const s = document.createElement("span");
     s.className = "magic-star";
+    if (theme === "midnight" && i % 2) s.classList.add("blue");
     s.textContent = STARS[i % STARS.length];
     s.style.left = Math.random() * 100 + "%";
     s.style.top = Math.random() * 100 + "%";
@@ -628,7 +644,7 @@ function startMagic() {
 }
 function stopMagic() {
   magicLayer.replaceChildren();
-  modal.querySelector(".paper").classList.remove("magic");
+  modal.querySelector(".paper").className = "paper";
 }
 modal.addEventListener("close", stopMagic);
 
