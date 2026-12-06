@@ -26,6 +26,9 @@
 .paper.magic.midnight .dateline,
 .paper.magic.midnight .signoff { color: #213fac; }
 
+.paper.magic.morning .dateline,
+.paper.magic.morning .signoff { color: #3b8fd1; }
+
   * { box-sizing: border-box; }
   html, body { margin: 0; }
   body {
@@ -358,6 +361,26 @@
     text-shadow: 0 0 8px rgba(130,160,255,.95), 0 0 20px rgba(70,100,255,.7);
   }
 
+    .paper.magic.morning {
+    box-shadow: 0 0 40px 10px rgba(255,225,120,.55), 0 0 80px 26px rgba(160,210,255,.3), 0 24px 60px rgba(0,0,0,.55);
+    background:
+      linear-gradient(var(--paper), var(--paper)) padding-box,
+      repeating-linear-gradient(135deg,
+        #ffed9d 0 14px, #b5defa 14px 28px) border-box;
+  }
+  .magic-star svg { display: block; width: 100%; height: auto; }
+  .magic-star.sun   { animation: sunGlow ease-in-out infinite; filter: drop-shadow(0 0 6px rgba(255,210,70,.9)); }
+  @keyframes sunGlow {
+    0%, 100% { opacity: .55; transform: scale(.9) rotate(0deg); }
+    50%      { opacity: 1;   transform: scale(1.1) rotate(45deg); }
+  }
+  .magic-star.cloud { opacity: 0; animation: cloudDrift linear infinite; filter: drop-shadow(0 0 8px rgba(150,205,255,.95)); }
+  @keyframes cloudDrift {
+    0%   { opacity: 0;   transform: translateX(-30px); }
+    20%, 80% { opacity: .95; }
+    100% { opacity: 0;   transform: translateX(30px); }
+  }
+  .magic-star.burst svg { filter: drop-shadow(0 0 6px rgba(255,210,70,.9)); }
 
   .magic-layer { position: absolute; inset: -140px -120px; z-index: -1; pointer-events: none; }
   .magic-star {
@@ -409,7 +432,7 @@
    ===================================================================== */
 const YEAR = 2026;                       // the year the calendar runs in
 const TO   = "Leo";                      // who the letters are for  ("Dear Name,")
-const FROM = "Always yours,\n - Mara";                     // who signs them
+const FROM = "Always yours,\n - Mara";                     // who signs the
 const PAGE_TITLE = "Leo's Advent Calendar";
 const PAGE_SUB   = "One letter for each day until Christmas 🎄";
 
@@ -431,7 +454,8 @@ const DOORS = [
             { src: "photo3day3.png", caption: "<3" },{ src: "photo4day3.png", caption: "<3" }], stickers: ["🎀"] },
   { title: "", note: "thoughts on love", text: "\n  Hello my lovely boyfriend 💕✨\n\n   Have I told you before how calming and beautiful your voice is? Every time Leo is reading to me I practically melt away.\n\n   Today's theme is 'Thoughts on love'. And let's say Mara has quite a few of them ;).\n\n    I've been told when I was younger that my standards were too high, and some people even implied that I'll be single forever if I didn't 'sacrifice' some of my expectations. I never understood that mentality. My standards were nothing I wasn't doing myself, I've always just wanted someone to teat me softly, with respect, and really love me with their whole heart ♥️.\n\n    And you do that so beautifully Leo. I don't have to wonder or be anxious about whether your feelings change when we have bad days, or we disagree on something, because you love me in the same way I love you. Unconditionally, with no expectations or demands. I simply love you for who you are, the most amazing person I've ever met (and my absolute favourite).\n\n    I also love just how curious you are. I think that's such a wonderful thing, that we both just want to know so much about the other, so we can understand eachother, but also just because we're curious. I also get so excited when I learn new things about your brain and your life, cus even after six months, I love getting to know you. And I have a feeling I'll still feel that way even years down the line. We both will change and grow over time, but we'll do it together, and I can't wait to love all versions of you.", photos: [], stickers: ["🎀"] },
   { title: "", note: "Late at night", text: "\n ​	I was never the kind of person who can just fall asleep fast. \n\n ​	 My brain is always too busy making up scenarios, whole movie scripts or just replaying whatever book I read that day. And now, my little 'mara trying to fall sleep' routine includes you too 💕💤. \n\n ​	​ When I'm having a headache, or I'm in particularly stressed, it helps me so much to just imagine you're there. In my bed, hugging me tight and kissing my head, telling me everything is okay and that I can just fall asleep, and we'll figure it all out one day at a time.  \n\n ​	​And in the opposite direction, when Mara is so so happy and excited and too full of energy to sleep, you're there as well :). Calming me down and grounding me into the real world, so I don't spend hours upon hours just buzzing with energy and getting zero sleep.  \n\n ​	​ And we can't talk about sleep without talking about sleepy Mara. \n\n ​	​ I still remember that call early on, where I was just so so sleepy I was in my bed with headphones on, just saying the most random things and trying so so hard not to fall asleep, while Leo was just laughing and listening to me. It was so sweet and adorable, I can't think about it without getting the biggest smile on my face.  \n\n ​	​ I absolutely love how safe you make me feel, like I could just go to sleep and know everything will be alright because Leo is there.  \n\n ​	​ And sleepy Leo is (one of) my favorite versions of you. Your cute little 'mhm' sounds, how your eyes are almost closed and you look so calm and peaceful, and yet you don't want to leave the call. I simply adore you when you're like that. It makes my heart fill with so much love for you.  \n\n ​	​ I can't wait to fall asleep in your arms for real, to just cuddle and pass out with your head on my chest, my fingers running through your hair and scratching your head until my lovely Leo finally falls asleep. \n\n ​	​   It's simply the best 💕💤✨.", photos: [], stickers: ["🌙"] },
-  { title: "", note: "Early in the morning", text: "No cheating love 🎀", photos: [], stickers: ["🎀"] },
+  { title: "", note: "Early in the morning", text: "\n	Hi hi hi hello! Me again ^^\n\n ​	​ If yesterday I told you about how you wonder through my thoughts until Mara is finally calm enough to fall asleep, today I want to tell you about the opposite.\n\n ​	​ In the mornings, you're always the first thought on my mind. I wake up and my brain instinctively thinks of you 💕. I can't help picking up my phone to see if my Leo is already awake, or if he's still peacefully sleeping. When you have work, I'm always a bit anxious before I see the notification from our app telling me 'Leo arrived at work'. I always worry a bit since you drive so much and there are so many idiots on the road, but I know you're always doing your best to be safe.\n\n ​	​ I also miss you a bit extra in the mornings, sometimes my brain just imagines I can turn over and Leo is there, still sleeping and looking so peaceful and calm. Have I mentioned before how pretty you are? \n\n ​	​ I just want to cuddle you until we're both barely awake, and then we stay in bed five more minutes anyway cus it's so warm and comfy. I simply love it💕✨. \n\n ​	​ You know? I was never this attached to someone before, but I mean it love, I just can't get enough of you. \n\n ​	​  Even when we're not physically together I still feel so close and so connected to you. You're my person Leo, and I'll always always  be yours, no matter how far away we are. ",
+   photos: [], stickers: ["☀️"] },
   { title: "", note: "Holly yap", text: "No cheating love 🎀", photos: [], stickers: ["🎀"] },
   { title: "", note: "Laughing", text: "No cheating love 🎀", photos: [], stickers: ["🎀"] },
   { title: "", note: "Crying", text: "No cheating love 🎀", photos: [], stickers: ["🎀"] },
@@ -610,7 +634,7 @@ DOORS.forEach((d, i) => {
 });
 
 /* ---------- special effect: stars and a golden glow around the letter ---------- */
-const MAGIC_DOORS = { 3: "gold", 5: "midnight" };   // door number: effect name
+const MAGIC_DOORS = { 3: "gold", 5: "midnight", 6: "morning" };
 const magicLayer = document.createElement("div");
 magicLayer.className = "magic-layer";
 magicLayer.setAttribute("aria-hidden", "true");
@@ -620,6 +644,7 @@ function startMagic(theme) {
   stopMagic();
   modal.querySelector(".paper").classList.add("magic", theme);
   if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  if (theme === "morning") { startMorning(); return; }
   const STARS = ["\u2726", "\u2727", "\u2605", "\u2726"];
   for (let i = 0; i < 92; i++) {              // twinkling stars (46 = how many)
     const s = document.createElement("span");
@@ -646,6 +671,47 @@ function startMagic(theme) {
     magicLayer.appendChild(s);
   }
 }
+
+const SUN_SVG = '<svg viewBox="0 0 40 40"><path d="M20 3v6M20 31v6M3 20h6M31 20h6M8 8l4 4M28 28l4 4M32 8l-4 4M12 28l-4 4" stroke="#ffc928" stroke-width="3" stroke-linecap="round"/><circle cx="20" cy="20" r="8.5" fill="#ffd84a"/></svg>';
+const CLOUD_SVG = '<svg viewBox="0 0 64 40"><g fill="#fff"><circle cx="18" cy="25" r="9"/><circle cx="30" cy="18" r="12"/><circle cx="44" cy="24" r="10"/><circle cx="54" cy="28" r="7"/><rect x="10" y="26" width="50" height="11" rx="5.5"/></g></svg>';
+
+function startMorning() {
+  for (let i = 0; i < 18; i++) {              // drifting clouds
+    const s = document.createElement("span");
+    s.className = "magic-star cloud";
+    s.innerHTML = CLOUD_SVG;
+    s.style.left = Math.random() * 100 + "%";
+    s.style.top = Math.random() * 100 + "%";
+    s.style.width = (40 + Math.random() * 60) + "px";
+    s.style.animationDuration = (6 + Math.random() * 6) + "s";
+    s.style.animationDelay = (-Math.random() * 8) + "s";
+    magicLayer.appendChild(s);
+  }
+  for (let i = 0; i < 24; i++) {              // softly glowing suns
+    const s = document.createElement("span");
+    s.className = "magic-star sun";
+    s.innerHTML = SUN_SVG;
+    s.style.left = Math.random() * 100 + "%";
+    s.style.top = Math.random() * 100 + "%";
+    s.style.width = (16 + Math.random() * 22) + "px";
+    s.style.animationDuration = (2.5 + Math.random() * 2.5) + "s";
+    s.style.animationDelay = (-Math.random() * 4) + "s";
+    magicLayer.appendChild(s);
+  }
+  for (let i = 0; i < 18; i++) {              // burst of suns when the letter opens
+    const s = document.createElement("span");
+    s.className = "magic-star burst";
+    s.innerHTML = SUN_SVG;
+    const a = Math.random() * Math.PI * 2, r = 200 + Math.random() * 220;
+    s.style.left = "50%"; s.style.top = "50%";
+    s.style.width = (22 + Math.random() * 18) + "px";
+    s.style.setProperty("--dx", Math.cos(a) * r + "px");
+    s.style.setProperty("--dy", Math.sin(a) * r + "px");
+    s.style.animationDelay = (Math.random() * .3) + "s";
+    magicLayer.appendChild(s);
+  }
+}
+
 function stopMagic() {
   magicLayer.replaceChildren();
   modal.querySelector(".paper").className = "paper";
