@@ -382,6 +382,24 @@
   }
   .magic-star.burst svg { filter: drop-shadow(0 0 6px rgba(255,210,70,.9)); }
 
+    .paper.magic.talking {
+    box-shadow: 0 0 44px 12px rgba(255,240,205,.55), 0 24px 60px rgba(0,0,0,.55);
+    background:
+      linear-gradient(var(--paper), var(--paper)) padding-box,
+      repeating-linear-gradient(135deg,
+        #1b2f7a 0 14px, #f6ead0 14px 28px) border-box;
+  }
+  .paper.magic.talking .dateline,
+  .paper.magic.talking .signoff { color: #1b2f7a; }
+  .magic-star.talk svg, .magic-star.talkburst svg { display: block; width: 100%; height: auto; }
+  .magic-star.talk { opacity: 0; animation: talkFloat ease-in-out infinite; filter: drop-shadow(0 0 6px rgba(255,240,200,.85)); }
+  @keyframes talkFloat {
+    0%       { opacity: 0;   transform: translateY(14px) rotate(var(--rot)); }
+    25%, 75% { opacity: .95; }
+    100%     { opacity: 0;   transform: translateY(-18px) rotate(var(--rot)); }
+  }
+  .magic-layer .magic-star.talkburst svg { filter: drop-shadow(0 0 6px rgba(255,240,200,.85)); }
+
   .magic-layer { position: absolute; inset: -140px -120px; z-index: -1; pointer-events: none; }
   .magic-star {
     position: absolute; color: #ffe08a;
@@ -456,7 +474,7 @@ const DOORS = [
   { title: "", note: "Late at night", text: "\n ​	I was never the kind of person who can just fall asleep fast. \n\n ​	 My brain is always too busy making up scenarios, whole movie scripts or just replaying whatever book I read that day. And now, my little 'mara trying to fall sleep' routine includes you too 💕💤. \n\n ​	​ When I'm having a headache, or I'm in particularly stressed, it helps me so much to just imagine you're there. In my bed, hugging me tight and kissing my head, telling me everything is okay and that I can just fall asleep, and we'll figure it all out one day at a time.  \n\n ​	​And in the opposite direction, when Mara is so so happy and excited and too full of energy to sleep, you're there as well :). Calming me down and grounding me into the real world, so I don't spend hours upon hours just buzzing with energy and getting zero sleep.  \n\n ​	​ And we can't talk about sleep without talking about sleepy Mara. \n\n ​	​ I still remember that call early on, where I was just so so sleepy I was in my bed with headphones on, just saying the most random things and trying so so hard not to fall asleep, while Leo was just laughing and listening to me. It was so sweet and adorable, I can't think about it without getting the biggest smile on my face.  \n\n ​	​ I absolutely love how safe you make me feel, like I could just go to sleep and know everything will be alright because Leo is there.  \n\n ​	​ And sleepy Leo is (one of) my favorite versions of you. Your cute little 'mhm' sounds, how your eyes are almost closed and you look so calm and peaceful, and yet you don't want to leave the call. I simply adore you when you're like that. It makes my heart fill with so much love for you.  \n\n ​	​ I can't wait to fall asleep in your arms for real, to just cuddle and pass out with your head on my chest, my fingers running through your hair and scratching your head until my lovely Leo finally falls asleep. \n\n ​	​   It's simply the best 💕💤✨.", photos: [], stickers: ["🌙"] },
   { title: "", note: "Early in the morning", text: "\n	Hi hi hi hello! Me again ^^\n\n ​	​ If yesterday I told you about how you wonder through my thoughts until Mara is finally calm enough to fall asleep, today I want to tell you about the opposite.\n\n ​	​ In the mornings, you're always the first thought on my mind. I wake up and my brain instinctively thinks of you 💕. I can't help picking up my phone to see if my Leo is already awake, or if he's still peacefully sleeping. When you have work, I'm always a bit anxious before I see the notification from our app telling me 'Leo arrived at work'. I always worry a bit since you drive so much and there are so many idiots on the road, but I know you're always doing your best to be safe.\n\n ​	​ I also miss you a bit extra in the mornings, sometimes my brain just imagines I can turn over and Leo is there, still sleeping and looking so peaceful and calm. Have I mentioned before how pretty you are? \n\n ​	​ I just want to cuddle you until we're both barely awake, and then we stay in bed five more minutes anyway cus it's so warm and comfy. I simply love it💕✨. \n\n ​	​ You know? I was never this attached to someone before, but I mean it love, I just can't get enough of you. \n\n ​	​  Even when we're not physically together I still feel so close and so connected to you. You're my person Leo, and I'll always always  be yours, no matter how far away we are. ",
    photos: [], stickers: ["☀️"] },
-  { title: "", note: "Holly yap", text: "No cheating love 🎀", photos: [], stickers: ["🎀"] },
+  { title: "", note: "Holly yap", text: "\n​	​	I could spend hours talking about why I love 'us' so much, and how great we are together\n\n​	​	One of my favorite things about our relationship is how much we can just holly yap together. We never run out of conversation topics, or get bored. Even when we're exhausted, it's never cus of we're tired of each other. We can yap about the most random things, and jump from one topic to the other, only to ask ourselves hours later how we ended up there, and neither of us remembering the original conversation :)).\n\n​	​	From holly yapping and sleepy talks to serious conversations and hard topics, there's no one else I'd rather do it all with than you ❤️.\n\n​	I also simply adore how we text throughout the day, even when we're busy or you're at work or school, or while I'm at uni, we always find a few stolen minutes just for us. You're always on my mind my love, even in the middle of class, or while I'm cooking or reading, my thought wonder over to you, and I wouldn't stop them even if I could. Your morning texts never fail to make me smile, your 'good night's are always so sweet and thoughtful, and every message throughout the day is like a little reminder you love me, and that you think about me too, even when I'm not physically there.\n\n​	​	I know communication is one of the most important parts of a relationship, and I am so so proud of us for how beautifully we do it. I want to thank you for making me feel so safe with you, that I know I can talk to you about anything and everything and you would be always understanding and loving, no matter what ❤️✨ .\n\n​	​	And I promise I will always be here for you too.\n\n​	​	You can always talk to me about anything, from how you feel to how your dumb ass teacher pissed you off again, Mara is here for all of it. The highs, the lows, everything..\n\n​	​	 I love you always❤️✨", photos: [], stickers: ["💌"] },
   { title: "", note: "Laughing", text: "No cheating love 🎀", photos: [], stickers: ["🎀"] },
   { title: "", note: "Crying", text: "No cheating love 🎀", photos: [], stickers: ["🎀"] },
   { title: "", note: "In between", text: "No cheating love 🎀", photos: [], stickers: ["🎀"] },
@@ -634,7 +652,7 @@ DOORS.forEach((d, i) => {
 });
 
 /* ---------- special effect: stars and a golden glow around the letter ---------- */
-const MAGIC_DOORS = { 3: "gold", 5: "midnight", 6: "morning" };
+const MAGIC_DOORS = { 3: "gold", 5: "midnight", 6: "morning", 7: "talking" };
 const magicLayer = document.createElement("div");
 magicLayer.className = "magic-layer";
 magicLayer.setAttribute("aria-hidden", "true");
@@ -645,6 +663,7 @@ function startMagic(theme) {
   modal.querySelector(".paper").classList.add("magic", theme);
   if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
   if (theme === "morning") { startMorning(); return; }
+  if (theme === "talking") { startTalking(); return; }
   const STARS = ["\u2726", "\u2727", "\u2605", "\u2726"];
   for (let i = 0; i < 92; i++) {              // twinkling stars (46 = how many)
     const s = document.createElement("span");
@@ -705,6 +724,41 @@ function startMorning() {
     const a = Math.random() * Math.PI * 2, r = 200 + Math.random() * 220;
     s.style.left = "50%"; s.style.top = "50%";
     s.style.width = (22 + Math.random() * 18) + "px";
+    s.style.setProperty("--dx", Math.cos(a) * r + "px");
+    s.style.setProperty("--dy", Math.sin(a) * r + "px");
+    s.style.animationDelay = (Math.random() * .3) + "s";
+    magicLayer.appendChild(s);
+  }
+}
+const TALK_SVGS = [
+  /* envelope */
+  '<svg viewBox="0 0 48 34"><rect x="2" y="2" width="44" height="30" rx="3" fill="#f6ead0" stroke="#1b2f7a" stroke-width="2"/><path d="M3 4l21 16L45 4" fill="none" stroke="#1b2f7a" stroke-width="2" stroke-linejoin="round"/></svg>',
+  /* speech bubble */
+  '<svg viewBox="0 0 48 42"><path d="M8 3h32a6 6 0 0 1 6 6v15a6 6 0 0 1-6 6H22l-9 9v-9H8a6 6 0 0 1-6-6V9a6 6 0 0 1 6-6z" fill="#f6ead0" stroke="#1b2f7a" stroke-width="2" stroke-linejoin="round"/><circle cx="15" cy="16.5" r="2.2" fill="#1b2f7a"/><circle cx="24" cy="16.5" r="2.2" fill="#1b2f7a"/><circle cx="33" cy="16.5" r="2.2" fill="#1b2f7a"/></svg>',
+  /* scroll */
+  '<svg viewBox="0 0 44 48"><rect x="8" y="6" width="28" height="36" fill="#f6ead0" stroke="#1b2f7a" stroke-width="2"/><rect x="4" y="2" width="36" height="9" rx="4.5" fill="#f6ead0" stroke="#1b2f7a" stroke-width="2"/><rect x="4" y="37" width="36" height="9" rx="4.5" fill="#f6ead0" stroke="#1b2f7a" stroke-width="2"/><path d="M14 18h16M14 24h16M14 30h10" stroke="#1b2f7a" stroke-width="2" stroke-linecap="round"/></svg>'
+];
+
+function startTalking() {
+  for (let i = 0; i < 30; i++) {              // messages floating around (30 = how many)
+    const s = document.createElement("span");
+    s.className = "magic-star talk";
+    s.innerHTML = TALK_SVGS[i % TALK_SVGS.length];
+    s.style.left = Math.random() * 100 + "%";
+    s.style.top = Math.random() * 100 + "%";
+    s.style.width = (26 + Math.random() * 28) + "px";
+    s.style.setProperty("--rot", (Math.random() * 30 - 15) + "deg");
+    s.style.animationDuration = (6 + Math.random() * 5) + "s";
+    s.style.animationDelay = (-Math.random() * 8) + "s";
+    magicLayer.appendChild(s);
+  }
+  for (let i = 0; i < 16; i++) {              // letters and scrolls fly out when it opens
+    const s = document.createElement("span");
+    s.className = "magic-star burst talkburst";
+    s.innerHTML = TALK_SVGS[i % TALK_SVGS.length];
+    const a = Math.random() * Math.PI * 2, r = 200 + Math.random() * 220;
+    s.style.left = "50%"; s.style.top = "50%";
+    s.style.width = (28 + Math.random() * 20) + "px";
     s.style.setProperty("--dx", Math.cos(a) * r + "px");
     s.style.setProperty("--dy", Math.sin(a) * r + "px");
     s.style.animationDelay = (Math.random() * .3) + "s";
