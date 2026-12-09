@@ -398,7 +398,24 @@
     25%, 75% { opacity: .95; }
     100%     { opacity: 0;   transform: translateY(-18px) rotate(var(--rot)); }
   }
+
   .magic-layer .magic-star.talkburst svg { filter: drop-shadow(0 0 6px rgba(255,240,200,.85)); }
+
+    .paper.magic.softpink {
+    box-shadow: 0 0 44px 12px rgba(255,175,208,.55), 0 0 80px 24px rgba(255,220,140,.2), 0 24px 60px rgba(0,0,0,.55);
+    background:
+      linear-gradient(var(--paper), var(--paper)) padding-box,
+      repeating-linear-gradient(135deg,
+        #fe81ab 0 14px, #fff 14px 28px,
+        #fdc73e 28px 42px, #fff 42px 56px) border-box;
+  }
+  .magic-star.pinky { opacity: 0; text-shadow: none; animation: pinkFloat ease-in-out infinite; filter: drop-shadow(0 0 6px rgba(255,175,208,.8)); }
+  @keyframes pinkFloat {
+    0%       { opacity: 0; transform: translateY(18px) scale(.7) rotate(-8deg); }
+    25%, 75% { opacity: 1; }
+    100%     { opacity: 0; transform: translateY(-26px) scale(1.1) rotate(8deg); }
+  }
+  .magic-layer .magic-star.pinkburst { text-shadow: none; filter: drop-shadow(0 0 6px rgba(255,175,208,.8)); }
 
   .magic-layer { position: absolute; inset: -140px -120px; z-index: -1; pointer-events: none; }
   .magic-star {
@@ -475,8 +492,8 @@ const DOORS = [
   { title: "", note: "Early in the morning", text: "\n	Hi hi hi hello! Me again ^^\n\n ​	​ If yesterday I told you about how you wonder through my thoughts until Mara is finally calm enough to fall asleep, today I want to tell you about the opposite.\n\n ​	​ In the mornings, you're always the first thought on my mind. I wake up and my brain instinctively thinks of you 💕. I can't help picking up my phone to see if my Leo is already awake, or if he's still peacefully sleeping. When you have work, I'm always a bit anxious before I see the notification from our app telling me 'Leo arrived at work'. I always worry a bit since you drive so much and there are so many idiots on the road, but I know you're always doing your best to be safe.\n\n ​	​ I also miss you a bit extra in the mornings, sometimes my brain just imagines I can turn over and Leo is there, still sleeping and looking so peaceful and calm. Have I mentioned before how pretty you are? \n\n ​	​ I just want to cuddle you until we're both barely awake, and then we stay in bed five more minutes anyway cus it's so warm and comfy. I simply love it💕✨. \n\n ​	​ You know? I was never this attached to someone before, but I mean it love, I just can't get enough of you. \n\n ​	​  Even when we're not physically together I still feel so close and so connected to you. You're my person Leo, and I'll always always  be yours, no matter how far away we are. ",
    photos: [], stickers: ["☀️"] },
   { title: "", note: "Holly yap", text: "\n​	​	I could spend hours talking about why I love 'us' so much, and how great we are together\n\n​	​	One of my favorite things about our relationship is how much we can just holly yap together. We never run out of conversation topics, or get bored. Even when we're exhausted, it's never cus of we're tired of each other. We can yap about the most random things, and jump from one topic to the other, only to ask ourselves hours later how we ended up there, and neither of us remembering the original conversation :)).\n\n​	​	From holly yapping and sleepy talks to serious conversations and hard topics, there's no one else I'd rather do it all with than you ❤️.\n\n​	I also simply adore how we text throughout the day, even when we're busy or you're at work or school, or while I'm at uni, we always find a few stolen minutes just for us. You're always on my mind my love, even in the middle of class, or while I'm cooking or reading, my thought wonder over to you, and I wouldn't stop them even if I could. Your morning texts never fail to make me smile, your 'good night's are always so sweet and thoughtful, and every message throughout the day is like a little reminder you love me, and that you think about me too, even when I'm not physically there.\n\n​	​	I know communication is one of the most important parts of a relationship, and I am so so proud of us for how beautifully we do it. I want to thank you for making me feel so safe with you, that I know I can talk to you about anything and everything and you would be always understanding and loving, no matter what ❤️✨ .\n\n​	​	And I promise I will always be here for you too.\n\n​	​	You can always talk to me about anything, from how you feel to how your dumb ass teacher pissed you off again, Mara is here for all of it. The highs, the lows, everything..\n\n​	​	 I love you always❤️✨", photos: [], stickers: ["💌"] },
-  { title: "", note: "Laughing", text: "No cheating love 🎀", photos: [], stickers: ["🎀"] },
-  { title: "", note: "Crying", text: "No cheating love 🎀", photos: [], stickers: ["🎀"] },
+  { title: "", note: "Hate it when I'm wrong", text: "\n​	​	As you already know, I hate it when I'm wrong.\n\n​	​	Everyone always says that love comes when you expect it least, and I always used to roll my eyes at that, but as much as it pains me to say it... they were right. You came into my life when I expected it the least, when I wasn't even looking for love, you charmed me with your lovely eyes and pretty smiles, with your beautiful soul and eye watering jokes, and after a few weeks of us hanging out for endless hours every day, and texting until early in the morning, I realized I was falling for you hard.  \n\n​	​	It was new and scary and every bit exciting, and absolutely perfect. I felt safe with you even before we got together, or started talking really. There was something about you that always calmed me down, even when we first met. Just watching your stream when I didn't want to go to bed yet, quietly doing my uni work in the background or just doodling while we yapped.\n\n​	​	I think in a way that's why it was so easy for me to open up to you and let you get all the way inside my heart. I just had a feeling you wouldn't hurt me.\n\n​	​	And Leo?\n\n​	​	 I love you the way I've never loved anyone before. \n\n​	​	 I honestly think you taught me what true love is 💕✨. How it feels to love you with my whole being, without expecting anything in return. I simply love you for existing, for how sweet and gentle you are, for being your beautiful self, and I wouldn't change you for anything. Sometimes I feel like I was made for loving you, because it comes so naturally to me. Even when I'm stressed or under a lot of pressure, I just want my Leo, because everything always feels better with you ❤️\n\n​	​	You are my safe space, my home, mein zuhause, and my heart beats for you 💕.", photos: [], stickers: ["💕"] },
+  { title: "", note: "Love it when I'm right", text: "\n​	​	I swore to myself when I was younger that I would never settle for someone.\n\n​	​	I always dreamed of experiencing that love I read about in my books, the kind people write songs about and can inspire entire works of art.  There is this quote I quite love:\n\n​	​	'To be loved by an artist is to live forever.' \n\n​	​	Now don't cringe at me calling myself an artist, but while my brain chose IT as a career, and more often than not I make decisions based on logic, my heart is, at it's core, craving art. I love drawing and music, I love reading and writing, I love making my 3D projects and basically anything that allows me to take the wonder that is inside my brain and make it real.\n\n​	​	But that you already know💕.  \n\n​	​	You are an artist too, in the way you use your camera, the angles of your photos and the way you edit them. They all tell a story, and you take that story that usually goes by unnoticed and you freeze it in time, allowing others to see the beauty in the world through your eyes. A bird flies by above and no one even lifts their eyes from their phone, but when you take that photo, that same bird is, in a way, alive forever in your camera. It's like you can capture the essence of something and keep it forever. \n\n​	​	So that quote goes both ways. \n\n​	​	And you're also an artist though your drawings, which I absolutely adore by the way. They make me smile so so big, knowing my Leo made them, all for me ❤️.  \n\n​	​	I always wanted to feel as loved as you make me feel, like I can just be myself and my partner would adore me, even when I'm sad or upset or sensitive. Simply love me through all of it.  \n\n​	​	I am so so happy to have you. You are truly the best gift I've ever got, and I wish to keep you for ever and ever please and thank you.  \n\n​	​	Oh and Leo? even 80 years from now, after we're both gone and we've lived the life we dream of together, I still think our love will be alive. That's the beauty of art, it never fully goes away.\n\n​	​	 And if there are other universes out there, we'll find each other again and again in each one, and love each other just as much.  \n\n​	​	Promise.", photos: [], stickers: ["✨"] },
   { title: "", note: "In between", text: "No cheating love 🎀", photos: [], stickers: ["🎀"] },
   { title: "", note: "Overthinking", text: "No cheating love 🎀", photos: [], stickers: ["🎀"] },
   { title: "", note: "Your Magic", text: "No cheating love 🎀", photos: [], stickers: ["🎀"] },
@@ -484,8 +501,8 @@ const DOORS = [
   { title: "", note: "Insecurities", text: "No cheating love 🎀", photos: [], stickers: ["🎀"] },
   { title: "", note: "The smallest of acts", text: "No cheating love 🎀", photos: [], stickers: ["🎀"] },
   { title: "", note: "The biggest of feelings", text: "No cheating love 🎀", photos: [], stickers: ["🎀"] },
-  { title: "", note: "Hate it when I'm wrong", text: "No cheating love 🎀", photos: [], stickers: ["🎀"] },
-  { title: "", note: "Love it when I'm right", text: "No cheating love 🎀", photos: [], stickers: ["🎀"] },
+  { title: "", note: "Crying", text: "No cheating love 🎀", photos: [], stickers: ["🎀"] },
+  { title: "", note: "Laughing", text: "No cheating love 🎀", photos: [], stickers: ["🎀"] },
   { title: "", note: "Always yours", text: "No cheating love 🎀", photos: [], stickers: ["🎀"] },
   { title: "", note: "Ich liebe dich", text: "No cheating love 🎀", photos: [], stickers: ["🎀"] },
   { title: "", note: "", text: "No cheating love 🎀", photos: [], stickers: ["🎀"] },
@@ -652,7 +669,7 @@ DOORS.forEach((d, i) => {
 });
 
 /* ---------- special effect: stars and a golden glow around the letter ---------- */
-const MAGIC_DOORS = { 3: "gold", 5: "midnight", 6: "morning", 7: "talking" };
+const MAGIC_DOORS = { 3: "gold", 5: "midnight", 6: "morning", 7: "talking", 8: "softpink", 9: "softpink" };
 const magicLayer = document.createElement("div");
 magicLayer.className = "magic-layer";
 magicLayer.setAttribute("aria-hidden", "true");
@@ -664,6 +681,7 @@ function startMagic(theme) {
   if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
   if (theme === "morning") { startMorning(); return; }
   if (theme === "talking") { startTalking(); return; }
+  if (theme === "softpink") { startSoftPink(); return; }
   const STARS = ["\u2726", "\u2727", "\u2605", "\u2726"];
   for (let i = 0; i < 92; i++) {              // twinkling stars (46 = how many)
     const s = document.createElement("span");
@@ -759,6 +777,33 @@ function startTalking() {
     const a = Math.random() * Math.PI * 2, r = 200 + Math.random() * 220;
     s.style.left = "50%"; s.style.top = "50%";
     s.style.width = (28 + Math.random() * 20) + "px";
+    s.style.setProperty("--dx", Math.cos(a) * r + "px");
+    s.style.setProperty("--dy", Math.sin(a) * r + "px");
+    s.style.animationDelay = (Math.random() * .3) + "s";
+    magicLayer.appendChild(s);
+  }
+}
+
+function startSoftPink() {
+  const EMOJIS = ["💕", "✨"];                 // add or change the emojis here
+  for (let i = 0; i < 40; i++) {              // floating emojis (40 = how many)
+    const s = document.createElement("span");
+    s.className = "magic-star pinky";
+    s.textContent = EMOJIS[i % EMOJIS.length];
+    s.style.left = Math.random() * 100 + "%";
+    s.style.top = Math.random() * 100 + "%";
+    s.style.fontSize = (14 + Math.random() * 20) + "px";
+    s.style.animationDuration = (4 + Math.random() * 4) + "s";
+    s.style.animationDelay = (-Math.random() * 6) + "s";
+    magicLayer.appendChild(s);
+  }
+  for (let i = 0; i < 22; i++) {              // burst when the letter opens
+    const s = document.createElement("span");
+    s.className = "magic-star burst pinkburst";
+    s.textContent = EMOJIS[i % EMOJIS.length];
+    const a = Math.random() * Math.PI * 2, r = 200 + Math.random() * 220;
+    s.style.left = "50%"; s.style.top = "50%";
+    s.style.fontSize = (18 + Math.random() * 20) + "px";
     s.style.setProperty("--dx", Math.cos(a) * r + "px");
     s.style.setProperty("--dy", Math.sin(a) * r + "px");
     s.style.animationDelay = (Math.random() * .3) + "s";
